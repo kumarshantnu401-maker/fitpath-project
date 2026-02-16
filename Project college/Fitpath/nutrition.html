@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitPath • Nutrition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff6b6b">
+</head>
+<body>
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">FitPath</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html#home">Home</a>
+      <a href="nutrition.html" aria-current="page">Nutrition</a>
+      
+      <a href="tracking.html">Tracking</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <div class="nav-actions">
+      <button class="btn outline" id="loginBtn">Log In</button>
+      <button class="btn primary" id="signupBtn">Create Account</button>
+      <button class="btn outline hidden" id="logoutLink">Log Out</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="container hero-inner">
+      <h1>Nutrition Guide</h1>
+      <p>Understand key nutrition components, their benefits, and possible side effects.</p>
+    </div>
+  </section>
+  <section class="container">
+    <div class="grid">
+      <div class="card">
+        <h3>Proteins</h3>
+        <p>Essential for muscle repair, hormones, and enzymes.</p>
+        <h4>Benefits</h4>
+        <ul>
+          <li>Supports muscle growth and recovery</li>
+          <li>Improves satiety and weight management</li>
+          <li>Maintains immune function</li>
+        </ul>
+        <h4>Side Effects</h4>
+        <ul>
+          <li>Excess may strain kidneys in predisposed individuals</li>
+          <li>Poor quality sources can add saturated fat</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Carbohydrates</h3>
+        <p>Primary energy source for brain and muscles.</p>
+        <h4>Benefits</h4>
+        <ul>
+          <li>Fuel for workouts and daily activities</li>
+          <li>Fiber aids digestion and gut health</li>
+          <li>Replenishes glycogen post-exercise</li>
+        </ul>
+        <h4>Side Effects</h4>
+        <ul>
+          <li>Refined carbs can spike blood sugar</li>
+          <li>Excess may contribute to fat gain</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Fats</h3>
+        <p>Required for hormones, cell membranes, and vitamin absorption.</p>
+        <h4>Benefits</h4>
+        <ul>
+          <li>Supports brain and hormone health</li>
+          <li>Omega‑3s reduce inflammation</li>
+          <li>Improves fat‑soluble vitamin uptake</li>
+        </ul>
+        <h4>Side Effects</h4>
+        <ul>
+          <li>Trans and excess saturated fats harm heart health</li>
+          <li>High calories can hinder weight goals</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Fiber</h3>
+        <p>Indigestible carbs that improve gut and metabolic health.</p>
+        <h4>Benefits</h4>
+        <ul>
+          <li>Promotes regularity and gut microbiome</li>
+          <li>Improves fullness and weight control</li>
+          <li>Helps manage cholesterol and glucose</li>
+        </ul>
+        <h4>Side Effects</h4>
+        <ul>
+          <li>Sudden high intake may cause bloating</li>
+          <li>Requires adequate hydration</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Vitamins</h3>
+        <p>Micronutrients for metabolic processes and immunity.</p>
+        <h4>Benefits</h4>
+        <ul>
+          <li>Vitamin C for immunity and collagen</li>
+          <li>Vitamin D for bone and mood</li>
+          <li>Vitamin B complex for energy metabolism</li>
+        </ul>
+        <h4>Side Effects</h4>
+        <ul>
+          <li>Excess fat‑soluble vitamins can accumulate</li>
+          <li>Megadoses may cause toxicity</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Minerals</h3>
+        <p>Electrolytes and structural components for body functions.</p>
+        <h4>Benefits</h4>
+        <ul>
+          <li>Calcium and magnesium for bones and muscles</li>
+          <li>Iron for oxygen transport</li>
+          <li>Potassium and sodium for fluid balance</li>
+        </ul>
+        <h4>Side Effects</h4>
+        <ul>
+          <li>Too much sodium raises blood pressure</li>
+          <li>Excess iron can cause oxidative stress</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Hydration</h3>
+        <p>Water regulates temperature, transport, and performance.</p>
+        <h4>Benefits</h4>
+        <ul>
+          <li>Improves energy, cognition, and recovery</li>
+          <li>Supports digestion and nutrient transport</li>
+        </ul>
+        <h4>Side Effects</h4>
+        <ul>
+          <li>Overhydration can dilute electrolytes</li>
+          <li>Insufficient intake impairs performance</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Creatine</h3>
+        <p>Popular ergogenic aid for strength and power.</p>
+        <h4>Benefits</h4>
+        <ul>
+          <li>Increases high‑intensity performance</li>
+          <li>Supports lean mass gains</li>
+        </ul>
+        <h4>Side Effects</h4>
+        <ul>
+          <li>May cause mild water retention</li>
+          <li>GI discomfort at high doses</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Caffeine</h3>
+        <p>Stimulant that enhances alertness and endurance.</p>
+        <h4>Benefits</h4>
+        <ul>
+          <li>Improves focus and perceived effort</li>
+          <li>Enhances endurance performance</li>
+        </ul>
+        <h4>Side Effects</h4>
+        <ul>
+          <li>Can disrupt sleep and raise heart rate</li>
+          <li>Tolerance and jitteriness possible</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 FitPath</p>
+  </div>
+</footer>
+<div class="modal" id="signupModal" aria-hidden="true">
+  <div class="modal-backdrop"></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
+    <h2 id="signupTitle">Create your account</h2>
+    <form id="signupForm" novalidate>
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-with-toggle">
+          <input id="password" name="password" type="password" required minlength="6">
+          <button class="toggle-password" type="button" data-target="password" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <button class="btn primary" type="submit">Sign Up</button>
+      <button class="btn ghost" type="button" id="closeSignup">Cancel</button>
+      <div class="form-message" id="formMessage" role="alert"></div>
+    </form>
+  </div>
+  </div>
+<div class="modal" id="loginModal" aria-hidden="true">
+  <div class="modal-backdrop"></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <h2 id="loginTitle">Log in to your account</h2>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" name="email" type="email" required>
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <div class="input-with-toggle">
+          <input id="loginPassword" name="password" type="password" required minlength="6">
+          <button class="toggle-password" type="button" data-target="loginPassword" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <a class="link" href="#" id="forgotLink">Forgot password?</a>
+      <button class="btn primary" type="submit">Log In</button>
+      <button class="btn ghost" type="button" id="closeLogin">Cancel</button>
+      <div class="form-message" id="loginMessage" role="alert"></div>
+    </form>
+  </div>
+  </div>
+<div class="modal" id="forgotModal" aria-hidden="true">
+  <div class="modal-backdrop"></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
+    <h2 id="forgotTitle">Reset your password</h2>
+    <form id="forgotForm" novalidate>
+      <div class="field">
+        <label for="forgotEmail">Email</label>
+        <input id="forgotEmail" name="email" type="email" required>
+      </div>
+      <button class="btn primary" type="submit">Send Reset Link</button>
+      <button class="btn ghost" type="button" id="closeForgot">Cancel</button>
+      <div class="form-message" id="forgotMessage" role="alert"></div>
+    </form>
+  </div>
+  </div>
+<script src="script.js" defer></script>
+</body>
+</html>

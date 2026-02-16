@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitPath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff6b6b">
+</head>
+<body>
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="brand" href="#">FitPath</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#home" aria-current="page">Home</a>
+      <a href="nutrition.html">Nutrition</a>
+      
+      <a href="tracking.html" id="trackingLink" class="hidden">Tracking</a>
+      <a href="#" id="logoutLink" class="hidden">Log Out</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <div class="nav-actions">
+      <button class="btn outline" id="loginBtn">Log In</button>
+      <button class="btn primary" id="signupBtn">Create Account</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+      <h1>Build a healthier you</h1>
+      <p>Personalized workouts, nutrition guidance, and progress tracking tailored to your goals.</p>
+    </div>
+  </section>
+  <section id="features" class="features">
+    <div class="container grid">
+      <div class="card">
+        <h3>Workout Plans</h3>
+        <p>Daily routines crafted for strength, endurance, and flexibility.</p>
+      </div>
+      <div class="card">
+        <h3>Nutrition</h3>
+        <p>Meal plans and macros aligned with your targets.</p>
+      </div>
+      <div class="card">
+        <h3>Tracking</h3>
+        <p>Track weight, reps, and habits to stay consistent.</p>
+      </div>
+    </div>
+  </section>
+  
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <p>Reach us at support@fitpath.example</p>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 FitPath</p>
+  </div>
+</footer>
+<div class="modal" id="signupModal" aria-hidden="true">
+  <div class="modal-backdrop"></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
+    <h2 id="signupTitle">Create your account</h2>
+    <form id="signupForm" novalidate>
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-with-toggle">
+          <input id="password" name="password" type="password" required minlength="6">
+          <button class="toggle-password" type="button" data-target="password" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <button class="btn primary" type="submit">Sign Up</button>
+      <button class="btn ghost" type="button" id="closeSignup">Cancel</button>
+      <div class="form-message" id="formMessage" role="alert"></div>
+    </form>
+  </div>
+</div>
+<div class="modal" id="resetModal" aria-hidden="true">
+  <div class="modal-backdrop"></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <h2 id="resetTitle">Set a new password</h2>
+    <form id="resetForm" novalidate>
+      <div class="field">
+        <label for="resetToken">Reset token</label>
+        <input id="resetToken" name="token" type="text" required>
+      </div>
+      <div class="field">
+        <label for="newPassword">New password</label>
+        <div class="input-with-toggle">
+          <input id="newPassword" name="password" type="password" required minlength="6">
+          <button class="toggle-password" type="button" data-target="newPassword" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <button class="btn primary" type="submit">Reset Password</button>
+      <button class="btn ghost" type="button" id="closeReset">Cancel</button>
+      <div class="form-message" id="resetMessage" role="alert"></div>
+    </form>
+  </div>
+</div>
+<div class="modal" id="loginModal" aria-hidden="true">
+  <div class="modal-backdrop"></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <h2 id="loginTitle">Log in to your account</h2>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" name="email" type="email" required>
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <div class="input-with-toggle">
+          <input id="loginPassword" name="password" type="password" required minlength="6">
+          <button class="toggle-password" type="button" data-target="loginPassword" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <a class="link" href="#" id="forgotLink">Forgot password?</a>
+      <button class="btn primary" type="submit">Log In</button>
+      <button class="btn ghost" type="button" id="closeLogin">Cancel</button>
+      <div class="form-message" id="loginMessage" role="alert"></div>
+    </form>
+  </div>
+</div>
+<div class="modal" id="forgotModal" aria-hidden="true">
+  <div class="modal-backdrop"></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
+    <h2 id="forgotTitle">Reset your password</h2>
+    <form id="forgotForm" novalidate>
+      <div class="field">
+        <label for="forgotEmail">Email</label>
+        <input id="forgotEmail" name="email" type="email" required>
+      </div>
+      <button class="btn primary" type="submit">Send Reset Link</button>
+      <button class="btn ghost" type="button" id="closeForgot">Cancel</button>
+      <div class="form-message" id="forgotMessage" role="alert"></div>
+    </form>
+  </div>
+</div>
+<script src="script.js" defer></script>
+</body>
+</html>

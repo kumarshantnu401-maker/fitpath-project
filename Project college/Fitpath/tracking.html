@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitPath • Tracking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff6b6b">
+</head>
+<body class="fittr-theme">
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">FitPath</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html#home">Home</a>
+      <a href="nutrition.html">Nutrition</a>
+      
+      <a href="tracking.html" aria-current="page">Tracking</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <div class="nav-actions">
+      <button class="btn outline" id="loginBtn">Log In</button>
+      <button class="btn primary" id="signupBtn">Create Account</button>
+      <button class="btn outline hidden" id="logoutLink">Log Out</button>
+      <button class="btn ghost hidden" id="drawerOpen">Menu</button>
+    </div>
+  </div>
+  </header>
+<aside class="side-drawer" id="sideDrawer" aria-hidden="true">
+  <button class="drawer-close" id="drawerClose" aria-label="Close">×</button>
+  <div class="drawer-content">
+    <div class="drawer-item" id="drawerUserName">Welcome</div>
+    <a class="drawer-item" href="tracking.html">Tracking</a>
+    <a class="drawer-item" href="#" id="drawerLogout">Log Out</a>
+  </div>
+</aside>
+<main>
+  <section class="dashboard-header">
+    <div class="container">
+      <div class="dash-row">
+        <div class="dash-left">
+          <div class="avatar" id="dashAvatar">F</div>
+          <div class="dash-titles">
+            <h1>Tracking Dashboard</h1>
+            <p id="dashDate"></p>
+          </div>
+        </div>
+        <div class="dash-right">
+          <div class="segmented" role="tablist" aria-label="Timeframe">
+            <button class="seg-btn active" id="timeAll" role="tab" aria-selected="true">All</button>
+            <button class="seg-btn" id="time7" role="tab" aria-selected="false">7d</button>
+            <button class="seg-btn" id="time30" role="tab" aria-selected="false">30d</button>
+          </div>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-label">Total XP</div>
+          <div class="stat-value" id="xpStat">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Today’s Weight</div>
+          <div class="stat-value" id="weightStat">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Top Streak</div>
+          <div class="stat-value" id="streakStat">0</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="container tracking-grid">
+    <div class="game-card progress-card" id="progressCard">
+      <div class="card-header">
+        <span class="level-badge" id="levelBadge">Lv 1</span>
+        <span class="badge-icon">📈</span>
+        <h3>Progress Overview</h3>
+      </div>
+      <div class="xp-stats">
+        <div id="xpValue">0 XP</div>
+        <div id="xpToNext">100 XP to next level</div>
+      </div>
+      <div class="xp-bar" aria-label="XP progress">
+        <div class="xp-fill" id="xpFill" style="width:0%"></div>
+      </div>
+      <canvas id="progressCanvas" class="chart-canvas" width="640" height="220" style="margin-top:12px; width:100%; max-width:100%;"></canvas>
+      <div class="card-actions">
+        <div class="xp-pill">Weekly Avg</div>
+        <div class="trend-row">
+          <span class="trend-badge" id="trendLast">—</span>
+          <span class="trend-badge" id="trendAvg">—</span>
+        </div>
+        <div class="goal-ring" id="goalRing"><span id="goalPercent">0%</span></div>
+        <button class="btn outline" id="setTargetBtn">Set Target</button>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:10px; justify-content:center;">
+        <button class="btn outline" id="exportBtn">Export Data</button>
+        <button class="btn outline" id="importBtn">Import Data</button>
+        <button class="btn outline" id="resetBtn">Reset Data</button>
+        <input type="file" id="importFile" accept="application/json" style="display:none">
+      </div>
+    </div>
+    <div class="game-card" id="dailyLogCard">
+      <div class="card-header">
+        <span class="level-badge">Log</span>
+        <span class="badge-icon">📝</span>
+        <h3>Daily Log</h3>
+      </div>
+      <form id="dailyLogForm" class="log-form" novalidate>
+        <div class="field">
+          <label for="logWeight">Weight (kg)</label>
+          <input id="logWeight" type="number" step="0.1" min="0">
+        </div>
+        <div class="field">
+          <label for="logWorkout">Workout</label>
+          <select id="logWorkout">
+            <option value="Rest">Rest</option>
+            <option value="Cardio">Cardio</option>
+            <option value="Strength">Strength</option>
+            <option value="Yoga">Yoga</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="logNote">Note</label>
+          <input id="logNote" class="full" type="text" placeholder="How did it feel?">
+        </div>
+        <button class="btn primary" type="submit">Save Log</button>
+      </form>
+      <div class="chip-row">
+        <button class="chip workout-chip" data-workout="Rest">Rest</button>
+        <button class="chip workout-chip" data-workout="Cardio">Cardio</button>
+        <button class="chip workout-chip" data-workout="Strength">Strength</button>
+        <button class="chip workout-chip" data-workout="Yoga">Yoga</button>
+      </div>
+      <div class="log-summary" id="logSummary"></div>
+    </div>
+    <div class="game-card" id="workTrackerCard">
+      <div class="card-header">
+        <span class="level-badge">Quest</span>
+        <span class="badge-icon">✅</span>
+        <h3>Work Tracker</h3>
+      </div>
+      <ul class="task-list" id="taskList">
+        <li class="task-item"><label><input type="checkbox" data-xp="10"> <span>30-min workout</span></label><span class="xp-pill">+10 XP</span></li>
+        <li class="task-item"><label><input type="checkbox" data-xp="10"> <span>Stretch 10 minutes</span></label><span class="xp-pill">+10 XP</span></li>
+        <li class="task-item"><label><input type="checkbox" data-xp="10"> <span>Log meals</span></label><span class="xp-pill">+10 XP</span></li>
+        <li class="task-item"><label><input type="checkbox" data-xp="10"> <span>Drink 2L water</span></label><span class="xp-pill">+10 XP</span></li>
+      </ul>
+      <div class="xp-ledger">
+        <h4>Recent XP</h4>
+        <ul class="xp-ledger-list" id="xpLedgerList"></ul>
+      </div>
+    </div>
+    <div class="game-card" id="habitTrackerCard">
+      <div class="card-header">
+        <span class="level-badge">Streak</span>
+        <span class="badge-icon">✨</span>
+        <h3>Habit Tracker</h3>
+      </div>
+      <ul class="habit-list" id="habitList">
+        <li>
+          <button class="habit-btn" data-habit="sleep">Sleep by 11 PM</button>
+          <span class="streak" data-habit="sleep">Streak: 0</span>
+          <span class="xp-pill">+5 XP</span>
+        </li>
+        <li>
+          <button class="habit-btn" data-habit="steps">10k steps</button>
+          <span class="streak" data-habit="steps">Streak: 0</span>
+          <span class="xp-pill">+5 XP</span>
+        </li>
+        <li>
+          <button class="habit-btn" data-habit="mindfulness">10-min mindfulness</button>
+          <span class="streak" data-habit="mindfulness">Streak: 0</span>
+          <span class="xp-pill">+5 XP</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+<div class="toast-container" id="toastContainer"></div>
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 FitPath</p>
+  </div>
+</footer>
+<div class="modal" id="signupModal" aria-hidden="true">
+  <div class="modal-backdrop"></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
+    <h2 id="signupTitle">Create your account</h2>
+    <form id="signupForm" novalidate>
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-with-toggle">
+          <input id="password" name="password" type="password" required minlength="6">
+          <button class="toggle-password" type="button" data-target="password" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <button class="btn primary" type="submit">Sign Up</button>
+      <button class="btn ghost" type="button" id="closeSignup">Cancel</button>
+      <div class="form-message" id="formMessage" role="alert"></div>
+    </form>
+  </div>
+  </div>
+<div class="modal" id="loginModal" aria-hidden="true">
+  <div class="modal-backdrop"></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <h2 id="loginTitle">Log in to your account</h2>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" name="email" type="email" required>
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <div class="input-with-toggle">
+          <input id="loginPassword" name="password" type="password" required minlength="6">
+          <button class="toggle-password" type="button" data-target="loginPassword" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <a class="link" href="#" id="forgotLink">Forgot password?</a>
+      <button class="btn primary" type="submit">Log In</button>
+      <button class="btn ghost" type="button" id="closeLogin">Cancel</button>
+      <div class="form-message" id="loginMessage" role="alert"></div>
+    </form>
+  </div>
+  </div>
+<div class="modal" id="forgotModal" aria-hidden="true">
+  <div class="modal-backdrop"></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
+    <h2 id="forgotTitle">Reset your password</h2>
+    <form id="forgotForm" novalidate>
+      <div class="field">
+        <label for="forgotEmail">Email</label>
+        <input id="forgotEmail" name="email" type="email" required>
+      </div>
+      <button class="btn primary" type="submit">Send Reset Link</button>
+      <button class="btn ghost" type="button" id="closeForgot">Cancel</button>
+      <div class="form-message" id="forgotMessage" role="alert"></div>
+    </form>
+  </div>
+  </div>
+<script src="script.js" defer></script>
+<script src="tracking.js" defer></script>
+</body>
+</html>
