@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta tags for character encoding and responsive viewport -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FitPath is a modern fitness platform offering workout programs, a BMI calculator, and expert guidance to help you build strength, endurance, and confidence.">
+
+    <!-- Page title shown in browser tab -->
+    <title>FitPath - Your Ultimate Fitness Destination</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏋️</text></svg>">
+
+    <!-- Link to external stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Google Fonts - Poppins for modern, clean typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for icons (gym, sports, UI icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ============================
+         NAVIGATION BAR
+         Fixed top navbar with logo, links, and CTA button
+         ============================ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <!-- Brand logo with icon -->
+            <a href="#" class="nav-logo">
+                <i class="fas fa-dumbbell"></i>
+                <span>FitPath</span>
+            </a>
+
+            <!-- Main navigation links (hidden on mobile, toggled via JS) -->
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active-link">Home</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="bmi.html">BMI Calculator</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+                <!-- Right side: CTA button + hamburger menu for mobile -->
+            <div class="nav-right">
+                <a href="#contact" class="nav-cta">Get Started</a>
+                <!-- Hamburger icon for mobile menu toggle -->
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================
+         HERO SECTION
+         Full-screen landing area with headline, subtitle, and CTA buttons
+         ============================ -->
+    <section class="hero" id="home">
+        <!-- Animated floating shapes for visual flair -->
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+
+        <div class="hero-content">
+            
+
+            <!-- Main headline -->
+            <h1 class="hero-title">
+                A Fitness Movement <br>
+                <span class="gradient-text">Worth Breaking</span> <br>
+                A Sweat For
+            </h1>
+
+            <!-- Supporting description text -->
+            <p class="hero-subtitle">
+                Build strength, endurance, and confidence with guided workouts and healthy habits.
+            </p>
+
+            <!-- Call-to-action buttons -->
+            <div class="hero-buttons">
+                <a href="#programs" class="btn btn-primary">Explore Programs</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================
+         PROGRAMS / WORKOUT CATEGORIES
+         Grid of different fitness programs offered
+         ============================ -->
+    <section class="programs" id="programs">
+        <div class="container">
+            <!-- Section heading -->
+            <div class="section-header">
+                <span class="section-tag">Our Programs</span>
+                <h2 class="section-title">Explore Our <span class="gradient-text">Workout Programs</span></h2>
+                <p class="section-subtitle">From high-intensity group classes to calming yoga sessions — find what moves you.</p>
+            </div>
+
+            <!-- Program cards grid -->
+            <div class="programs-grid">
+
+                <!-- Each program card has an icon, title, description, and link -->
+                <div class="program-card" data-aos="fade-up">
+                    <div class="program-icon" style="--accent: #ff6b6b;">
+                        <i class="fas fa-fire-flame-curved"></i>
+                    </div>
+                    <h3>HIIT Training</h3>
+                    <p>High-intensity interval training to torch calories and build endurance fast.</p>
+                    <a href="#" class="program-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="program-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="program-icon" style="--accent: #ffd93d;">
+                        <i class="fas fa-person-walking"></i>
+                    </div>
+                    <h3>Strength Training</h3>
+                    <p>Build lean muscle and increase power with guided weight training sessions.</p>
+                    <a href="#" class="program-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="program-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="program-icon" style="--accent: #6bcb77;">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Yoga & Meditation</h3>
+                    <p>Find your inner balance with expert-led yoga flows and mindfulness sessions.</p>
+                    <a href="#" class="program-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="program-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="program-icon" style="--accent: #4d96ff;">
+                        <i class="fas fa-bicycle"></i>
+                    </div>
+                    <h3>Cardio Blast</h3>
+                    <p>Get your heart pumping with dance fitness, cycling, and cardio boxing.</p>
+                    <a href="#" class="program-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="program-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="program-icon" style="--accent: #c084fc;">
+                        <i class="fas fa-table-tennis-paddle-ball"></i>
+                    </div>
+                    <h3>Sports</h3>
+                    <p>Play badminton, swimming, football and more with guaranteed partners.</p>
+                    <a href="#" class="program-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="program-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="program-icon" style="--accent: #f472b6;">
+                        <i class="fas fa-heart-pulse"></i>
+                    </div>
+                    <h3>Transformation</h3>
+                    <p>Personalized coaching to lose weight, build muscle, or get fit for good.</p>
+                    <a href="#" class="program-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- ============================
+         CONTACT SECTION
+         Contact form and company info
+         ============================ -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Get In Touch</span>
+                <h2 class="section-title">Have Questions? <span class="gradient-text">Contact Us</span></h2>
+                <p class="section-subtitle">We'd love to hear from you. Reach out and we'll get back to you within 24 hours.</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Left: Contact info cards -->
+                <div class="contact-info">
+                    <div class="info-card">
+                        <i class="fas fa-location-dot"></i>
+                        <div>
+                            <h4>Visit Us</h4>
+                            <p> Fitness Street</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p>+91 XXXXXXXXXX </p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>FitPath@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Contact form -->
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <input type="text" id="contactName" name="name" placeholder="Your Name" required aria-label="Your Name">
+                        <input type="email" id="contactEmail" name="email" placeholder="Your Email" required aria-label="Your Email">
+                    </div>
+                    <input type="text" id="contactSubject" name="subject" placeholder="Subject" aria-label="Subject">
+                    <textarea id="contactMessage" name="message" placeholder="Your Message" rows="5" required aria-label="Your Message"></textarea>
+                    <button type="submit" class="btn btn-primary">Send Message <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================
+         FOOTER
+         Site links, social media, and copyright
+         ============================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+
+                <!-- Column 1: Brand info -->
+                <div class="footer-col">
+                    <a href="#" class="footer-logo">
+                        <i class="fas fa-dumbbell"></i> FitPath
+                    </a>
+                    <p>Making fitness fun, accessible, and effective for everyone. Join the movement and be better every day.</p>
+                    <!-- Social media icon links -->
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick links -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="#programs">Programs</a>
+                    <a href="bmi.html">BMI Calculator</a>
+                </div>
+
+                <!-- Column 3: Explore links -->
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <a href="#contact">Contact Us</a>
+                </div>
+
+                <!-- Column 4: Legal links -->
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Refund Policy</a>
+                    <a href="#">Careers</a>
+                </div>
+            </div>
+
+            <!-- Copyright bar at the very bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 FitPath. All rights reserved. Made with <i class="fas fa-heart"></i> for fitness lovers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================
+         BACK TO TOP BUTTON
+         Floating button that appears on scroll
+         ============================ -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Link to external JavaScript file -->
+    <script src="script.js?v=2"></script>
+</body>
+</html>
